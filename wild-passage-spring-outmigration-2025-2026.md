@@ -472,3 +472,7 @@ ggplot(p_d, aes(x = p_d_unmarked_med, y = p_d_wild_med, colour = factor(year))) 
 ```
 
 ![](wild-passage-spring-outmigration-2025-2026_files/figure-gfm/unnamed-chunk-5-2.png)<!-- -->
+
+``` r
+write_csv(p_d, "p_d.csv")
+```

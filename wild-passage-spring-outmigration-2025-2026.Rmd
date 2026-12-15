@@ -304,5 +304,7 @@ ggplot(p_d, aes(x = p_d_unmarked_med, y = p_d_wild_med, colour = factor(year))) 
   scale_y_continuous(transform = "log1p") +
   facet_wrap(vars(year), ncol = 1, scales = "fixed") +
   geom_point(show.legend = FALSE)
+
+write_csv(p_d, "p_d.csv")
 ```
 
