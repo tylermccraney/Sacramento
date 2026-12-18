@@ -231,8 +231,6 @@ te_mat <- posterior_epred(object = te_model_nb, newdata = mutate(counts, release
 
 colnames(te_mat) <- counts$sample_date_sample_time_station_code
 
-apply(te_mat, 2, median)
-
 # Sum across open gates per day and draw to get daily total trap efficiency (t_d)
 t_d <- 
   as_tibble(te_mat, .name_repair = "minimal") |>
