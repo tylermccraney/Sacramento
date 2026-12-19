@@ -310,13 +310,13 @@ ggplot(p_d, aes(x = day, y = p_d_wild_med)) +
 
 
 ```{r, fig.height=10}
-ggplot(p_d, aes(x = p_d_unmarked_med, y = p_d_marked_med, colour = factor(year))) +
+ggplot(p_d, aes(x = p_d_unmarked_med, y = p_d_marked_med)) +
   scale_x_continuous(transform = "log1p") +
   scale_y_continuous(transform = "log1p") +
   facet_wrap(vars(year), ncol = 1, scales = "fixed") +
   geom_point(show.legend = FALSE)
 
-ggplot(p_d, aes(x = p_d_unmarked_med, y = p_d_wild_med, colour = factor(year))) +
+ggplot(p_d, aes(x = p_d_unmarked_med, y = p_d_wild_med)) +
   scale_x_continuous(transform = "log1p") +
   scale_y_continuous(transform = "log1p") +
   facet_wrap(vars(year), ncol = 1, scales = "fixed") +

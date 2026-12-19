@@ -192,17 +192,6 @@ te_model_bb <-
     save_pars = save_pars(all = TRUE))
 ```
 
-    ## Running /Library/Frameworks/R.framework/Resources/bin/R CMD SHLIB foo.c
-    ## using C compiler: ‘Apple clang version 21.0.0 (clang-2100.5.3.3)’
-    ## using SDK: ‘MacOSX27.3.sdk’
-    ## clang -arch arm64 -I"/Library/Frameworks/R.framework/Resources/include" -DNDEBUG   -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/Rcpp/include/"  -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/RcppEigen/include/"  -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/RcppEigen/include/unsupported"  -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/BH/include" -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/StanHeaders/include/src/"  -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/StanHeaders/include/"  -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/RcppParallel/include/" -DRCPP_PARALLEL_USE_TBB=1 -DTBB_INTERFACE_NEW -I/Library/Frameworks/R.framework/Versions/4.6/Resources/library/RcppParallel/include -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/rstan/include" -DEIGEN_NO_DEBUG  -DBOOST_DISABLE_ASSERTS  -DBOOST_PENDING_INTEGER_LOG2_HPP  -DSTAN_THREADS  -DUSE_STANC3 -DSTRICT_R_HEADERS  -DBOOST_PHOENIX_NO_VARIADIC_EXPRESSION  -D_HAS_AUTO_PTR_ETC=0  -include '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/StanHeaders/include/stan/math/prim/fun/Eigen.hpp'  -D_REENTRANT -DRCPP_PARALLEL_USE_TBB=1   -I/opt/R/arm64/include    -fPIC  -falign-functions=64 -Wall -g -O2  -c foo.c -o foo.o
-    ## In file included from <built-in>:1:
-    ## /Library/Frameworks/R.framework/Versions/4.6/Resources/library/StanHeaders/include/stan/math/prim/fun/Eigen.hpp:3:10: fatal error: 'stdexcept' file not found
-    ##     3 | #include <stdexcept>
-    ##       |          ^~~~~~~~~~~
-    ## 1 error generated.
-    ## make: *** [foo.o] Error 1
-
 ``` r
 plot(te_model_bb, nvariables = 7)
 ```
@@ -239,17 +228,6 @@ te_model_nb <-
     save_pars = save_pars(all = TRUE))
 ```
 
-    ## Running /Library/Frameworks/R.framework/Resources/bin/R CMD SHLIB foo.c
-    ## using C compiler: ‘Apple clang version 21.0.0 (clang-2100.5.3.3)’
-    ## using SDK: ‘MacOSX27.3.sdk’
-    ## clang -arch arm64 -I"/Library/Frameworks/R.framework/Resources/include" -DNDEBUG   -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/Rcpp/include/"  -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/RcppEigen/include/"  -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/RcppEigen/include/unsupported"  -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/BH/include" -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/StanHeaders/include/src/"  -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/StanHeaders/include/"  -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/RcppParallel/include/" -DRCPP_PARALLEL_USE_TBB=1 -DTBB_INTERFACE_NEW -I/Library/Frameworks/R.framework/Versions/4.6/Resources/library/RcppParallel/include -I"/Library/Frameworks/R.framework/Versions/4.6/Resources/library/rstan/include" -DEIGEN_NO_DEBUG  -DBOOST_DISABLE_ASSERTS  -DBOOST_PENDING_INTEGER_LOG2_HPP  -DSTAN_THREADS  -DUSE_STANC3 -DSTRICT_R_HEADERS  -DBOOST_PHOENIX_NO_VARIADIC_EXPRESSION  -D_HAS_AUTO_PTR_ETC=0  -include '/Library/Frameworks/R.framework/Versions/4.6/Resources/library/StanHeaders/include/stan/math/prim/fun/Eigen.hpp'  -D_REENTRANT -DRCPP_PARALLEL_USE_TBB=1   -I/opt/R/arm64/include    -fPIC  -falign-functions=64 -Wall -g -O2  -c foo.c -o foo.o
-    ## In file included from <built-in>:1:
-    ## /Library/Frameworks/R.framework/Versions/4.6/Resources/library/StanHeaders/include/stan/math/prim/fun/Eigen.hpp:3:10: fatal error: 'stdexcept' file not found
-    ##     3 | #include <stdexcept>
-    ##       |          ^~~~~~~~~~~
-    ## 1 error generated.
-    ## make: *** [foo.o] Error 1
-
 ``` r
 plot(te_model_nb, nvariables = 7)
 ```
@@ -270,7 +248,7 @@ loo_compare(te_model_bb, te_model_nb, model_names = c("beta binomial", "negative
 
     ##              model elpd_diff se_diff p_worse diag_diff diag_elpd
     ##  negative binomial       0.0     0.0      NA                    
-    ##      beta binomial      -9.3     5.5    0.95
+    ##      beta binomial      -9.2     5.5    0.95
 
 ``` r
 #
@@ -357,7 +335,7 @@ ggplot(p_d, aes(x = day, y = p_d_wild_med)) +
 ![](wild-passage-spring-outmigration-2025-2026-revised_files/figure-gfm/unnamed-chunk-6-1.png)<!-- -->
 
 ``` r
-ggplot(p_d, aes(x = p_d_unmarked_med, y = p_d_marked_med, colour = factor(year))) +
+ggplot(p_d, aes(x = p_d_unmarked_med, y = p_d_marked_med)) +
   scale_x_continuous(transform = "log1p") +
   scale_y_continuous(transform = "log1p") +
   facet_wrap(vars(year), ncol = 1, scales = "fixed") +
@@ -367,7 +345,7 @@ ggplot(p_d, aes(x = p_d_unmarked_med, y = p_d_marked_med, colour = factor(year))
 ![](wild-passage-spring-outmigration-2025-2026-revised_files/figure-gfm/unnamed-chunk-7-1.png)<!-- -->
 
 ``` r
-ggplot(p_d, aes(x = p_d_unmarked_med, y = p_d_wild_med, colour = factor(year))) +
+ggplot(p_d, aes(x = p_d_unmarked_med, y = p_d_wild_med)) +
   scale_x_continuous(transform = "log1p") +
   scale_y_continuous(transform = "log1p") +
   facet_wrap(vars(year), ncol = 1, scales = "fixed") +
